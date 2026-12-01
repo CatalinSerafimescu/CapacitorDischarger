@@ -124,7 +124,9 @@ Use [KiCAD/fab_1s/1S_assembly_top.pdf](KiCAD/fab_1s/1S_assembly_top.pdf) as the 
 |---|---|
 | F1 fitted: clip A ↔ clip B | ~0 Ω |
 | R_fast1 pad ↔ Q2 drain (through TF1) | ~0 Ω |
-| HVp (F1 clip B, red lead) ↔ GND ring (black lead) | ≈ 22 kΩ: 23.5 kΩ for R_slow, in parallel with the divider chains. With the leads reversed it reads low, through Q2's body diode and R_fast1. |
+| HVp (F1 clip B) ↔ GND ring, resistance range | ≈ 22 kΩ in either direction (about 21–22 kΩ with 5 % R_slow parts): 23.5 kΩ for R_slow, in parallel with R_sig (500 kΩ) and R1 + R2 (1.01 MΩ). The ohms test voltage is too low to turn on Q2's body diode, so swapping the leads gives the same reading. |
+| Diode mode: red lead on GND ring, black lead on F1 clip B | ≈ 0.5–0.6 V (Q2's body diode in series with TF1 and R_fast1). OL means a bad joint in that path. |
+| Diode mode: red lead on F1 clip B, black lead on GND ring | OL (a lone "1" on 3½-digit meters), or a slowly climbing value |
 | Q2 heatsink ↔ Q2 tab | open |
 
 ---
