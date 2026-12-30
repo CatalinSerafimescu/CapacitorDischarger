@@ -369,7 +369,7 @@ BOM = [
         "status": "sourced",
         "notes": (
             "Two in parallel form the 50 Ω divider bottom (replaces a single 49.9 Ω, out of stock at TME): "
-            "600 V → 60.0 mV → PM-128 shows '600' before trim; its trimmer R4 corrects the remaining ~1 %. "
+            "600 V → 60.0 mV → PM-128 shows '600' before trim; its trimmer VR1 corrects the remaining ~1 %. "
             "1.2 mA total, ~36 µW each. If one ever opens, the reading doubles ('1200' at 600 V) — "
             "obviously wrong, never dangerous."
         ),
@@ -395,17 +395,17 @@ BOM = [
         "value": "Axiomet PM-128, 200 mV FS LCD",
         "schematic_label": None,
         "description": (
-            "Digital panel meter, 3½-digit LCD, 13 mm digits, 199.9 mV full scale, input >100 MΩ, "
-            "±0.5 %, 7–11 V DC supply at ~1 mA, decimal point by wire jumper, 68×44 mm"
+            "Digital panel meter, 3½-digit LCD, 13 mm digits, 199.9 mV full scale, input 10 MΩ, "
+            "±0.5 %, 8–12 V DC supply at ~1 mA, decimal point by solder jumper, 68×44 mm"
         ),
         "part_number": "AXIOMET PM-128  (TME PAN.PM128, ComponentsDB comp_241)",
         "qty": 1,
         "status": "sourced",
         "notes": (
             "Replaces the 0–100 V 3-wire LED module (its 0.525 MΩ input loaded the 6:1 divider beyond "
-            "calibration range). Leave the factory RB wire jumper in (200 mV range), RA unfitted, and all "
-            "decimal-point jumpers P1–P3 OFF, so 60 mV reads '600' (1 V resolution, up to 1999). "
-            "Calibrate with its trimmer R4 against a known DC voltage (e.g. 100 V bench supply measured "
+            "calibration range). Leave the factory RB = 0 Ω and RA = 10 MΩ in place (200 mV range). P1 comes "
+            "bridged: remove it so P1–P3 are all open and 60 mV reads '600' (1 V resolution, up to 1999). "
+            "Calibrate with its trimmer VR1 against a known DC voltage (e.g. 100 V bench supply measured "
             "with a DMM). Datasheet: supply and measured input MUST have separate grounds, so BT1 floats "
             "(see BT1). ~1 mA from the floating 9 V on the DC jack (~500 h from an alkaline 9 V on a plug). "
             "Off-board, panel-mounted; connects to J5."
@@ -571,7 +571,7 @@ BOM = [
         "part_number": "3296W-1-103LF  (Bourns, TME 3296W-1-103LF)",
         "qty": 0,
         "status": "sourced_unused",
-        "notes": "Was R_cal (DVM trim); removed 2026-10-01 — the PM-128 is calibrated with its own trimmer R4.",
+        "notes": "Was R_cal (DVM trim); removed 2026-10-01 — the PM-128 is calibrated with its own trimmer VR1.",
     },
     {
         "refs": [],

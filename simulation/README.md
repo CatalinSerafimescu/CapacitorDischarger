@@ -49,7 +49,7 @@ Aggregate: `results/RESULTS.md`
 | `G2_threshold_lowbeta` | DC sweep 0→200 V | — | Worst-case low-hFE (BF=40) Q1 corner: switch point shifts only to ~68 V with R3 = 10 kΩ |
 | `G3_threshold_cold_lowhfe` | DC sweep 0→200 V | — | Datasheet-min hFE (BF=25) at 0 °C: highest switch point (~83 V) → worst peak I_fast ≈ 1.6 A, still < 2 A |
 | `G4_threshold_hot_highhfe` | DC sweep 0→200 V | — | BF=300 at 60 °C: lowest switch point (~55 V) |
-| `H_dvm_divider_clamp` | DC sweep 0→600 V | — | PM-128 10 000:1 divider (5 × 100 kΩ over 2 × 100 Ω): reads 599.9 at 600 V (before R4 trim) and 10.00 at 10 V; with the bottom resistors open, D_clamp holds the meter input at 0.72 V |
+| `H_dvm_divider_clamp` | DC sweep 0→600 V | — | PM-128 10 000:1 divider (5 × 100 kΩ over 2 × 100 Ω): reads 599.9 at 600 V (before VR1 trim) and 10.00 at 10 V; with the bottom resistors open, D_clamp holds the meter input at 0.72 V |
 | `I_reverse_600V_1mF` | −600 V | 1 mF | Reverse polarity: same 45 s discharge, −1.05 V residual, DVM still reads positive |
 | `J_hotplug_600V` | 600 V | 1 mF | Probe contact onto a charged cap (1 µH leads, 1 µs contact): Q2 must not conduct |
 | `K_bigcap_60V_47mF` | 60 V | 47 mF | ~85 J fast dump into R_fast — TF1 must not nuisance-trip |

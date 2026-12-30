@@ -37,7 +37,7 @@ See **[bom.md](bom.md)** for the full component list with sourced vs. to-buy sta
 
 **Note on DVM power:** the PM-128 draws ~1 mA from a 9 V source on its own DC jack (~500 h from an alkaline 9 V cell on a plug). Its datasheet requires the supply and the measured input to have separate grounds, so the source must float (battery or double-insulated adapter) — it is **not** connected to circuit GND.
 
-**Note on DVM calibration:** set with the PM-128's own trimmer (R4) against a known DC voltage. The meter's >100 MΩ input doesn't load the divider. (The earlier 0–100 V LED module was dropped: its 0.525 MΩ input made the 6:1 divider uncalibratable.)
+**Note on DVM calibration:** set with the PM-128's own trimmer (VR1) against a known DC voltage. The meter's 10 MΩ input doesn't load the divider. (The earlier 0–100 V LED module was dropped: its 0.525 MΩ input made the 6:1 divider uncalibratable.)
 
 ---
 

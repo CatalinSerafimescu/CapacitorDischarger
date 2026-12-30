@@ -307,7 +307,7 @@ def _assertions_H(df):
     i600 = int(np.argmin(np.abs(hvp - 600)))
     i10 = int(np.argmin(np.abs(hvp - 10)))
     return [(595 <= reading[i600] <= 605,
-             f"H: PM-128 reads {reading[i600]:.1f} at 600 V  (expected 595-605 before R4 trim)"),
+             f"H: PM-128 reads {reading[i600]:.1f} at 600 V  (expected 595-605 before VR1 trim)"),
             (9.9 <= reading[i10] <= 10.1,
              f"H: PM-128 reads {reading[i10]:.2f} at 10 V  (expected 9.9-10.1 — clamp leakage negligible)"),
             (float(fault.max()) < 0.8,

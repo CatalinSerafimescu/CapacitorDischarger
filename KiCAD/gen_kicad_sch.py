@@ -227,7 +227,7 @@ labels += [("SIGOUT", 162, 114, 0)]
 part("DVM1", "DVM", "Axiomet PM-128", "", 244, 115, 0,
      {"1": "SIGOUT", "2": "GND", "3": "BATT_P", "4": "BATT_N"}, on_board=False)
 part("BT1", "BAT", "9V ext. via DC jack", "", 266, 115, 0, {"1": "BATT_P", "2": "BATT_N"}, on_board=False)
-note(150, 128, "600 V → 60 mV → display \"600\". Decimal-point jumpers P1–P3 open; calibrate with PM-128 trimmer R4.\n"
+note(150, 128, "600 V → 60 mV → display \"600\". Decimal-point jumpers P1–P3 open; calibrate with PM-128 trimmer VR1.\n"
                "D_clamp1 holds VIN ≤ 0.7 V if both bottom resistors open.\n"
                "DVM1 + BT1 are off-board (soldered wires to the PM-128 pads). BT1 = any FLOATING 9 V source on\n"
                "the panel DC jack: never tie it to circuit GND (PM-128 needs separate supply and input grounds).")

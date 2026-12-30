@@ -7227,7 +7227,7 @@
 				)
 			)
 		)
-		(property "Description" "Digital panel meter, 3½-digit LCD, 13 mm digits, 199.9 mV full scale, input >100 MΩ, ±0.5 %, 7–11 V DC supply at ~1 mA, decimal point by wire jumper, 68×44 mm"
+		(property "Description" "Digital panel meter, 3½-digit LCD, 13 mm digits, 199.9 mV full scale, input 10 MΩ, ±0.5 %, 8–12 V DC supply at ~1 mA, decimal point by solder jumper, 68×44 mm"
 			(at 309.88 146.05 0)
 			(hide yes)
 			(show_name no)
@@ -8174,7 +8174,7 @@
 			)
 		(uuid "4f63284b-5861-5885-a326-21f424deeff7")
 	)
-	(text "600 V → 60 mV → display \"600\". Decimal-point jumpers P1–P3 open; calibrate with PM-128 trimmer R4.\nD_clamp1 holds VIN ≤ 0.7 V if both bottom resistors open.\nDVM1 + BT1 are off-board (soldered wires to the PM-128 pads). BT1 = any FLOATING 9 V source on\nthe panel DC jack: never tie it to circuit GND (PM-128 needs separate supply and input grounds)."
+	(text "600 V → 60 mV → display \"600\". Decimal-point jumpers P1–P3 open; calibrate with PM-128 trimmer VR1.\nD_clamp1 holds VIN ≤ 0.7 V if both bottom resistors open.\nDVM1 + BT1 are off-board (soldered wires to the PM-128 pads). BT1 = any FLOATING 9 V source on\nthe panel DC jack: never tie it to circuit GND (PM-128 needs separate supply and input grounds)."
 		(exclude_from_sim no)
 		(at 190.5 162.56 0)
 		(effects

@@ -158,10 +158,12 @@ Full details are in [mechanical/enclosure/README.md](mechanical/enclosure/README
 5. **Connect the probe wires** into J3/J4 and tighten the screws. They stay reachable from the top.
 6. **Plug the LED into J6** (rear-left). Run the cable up and along the left wall, above the Q2 heatsink, then down to the front panel.
 7. **PM-128:**
-   - Leave the factory **RB** wire jumper in place. Don't fit **RA**, and leave the decimal-point jumpers **P1–P3 open**.
+   - **Remove the solder bridge on P1**, the pair of pads nearest the P3/P2/P1 label. The meter ships with it bridged, which would show 600 V as "60.0". P1, P2 and P3 must all be **open**.
+   - Leave **RA** (SMD, marked 106 = 10 MΩ) and **RB** (SMD, marked 0) as they are. Ignore the RA/RB values in the leaflet: the board already does the dividing.
+   - Leave BL+ and BL− (backlight) unconnected.
    - Mount the meter under the cover with two screws through the cover into its bezel.
-   - **Supply:** DC jack centre (+) → PM-128 +9 V; jack sleeve (−) → PM-128 −9 V. **Never connect the jack to circuit GND.**
-   - **Input:** J5 pin 1 (VIN) → PM-128 VIN; J5 pin 2 (GND) → PM-128 IN GND. Use a 2-pin plug on the J5 header.
+   - **Supply:** DC jack centre (+) → PM-128 V+; jack sleeve (−) → PM-128 V− (the other pin of the supply header). **Never connect the jack to circuit GND.**
+   - **Input:** J5 pin 1 (VIN) → PM-128 IN+; J5 pin 2 (GND) → PM-128 IN−. Use a 2-pin plug on the J5 header.
 8. **Close up.** Leave the cover wires long enough that the cover can lie beside the box. Close it with 4× M3×10 screws and stick rubber feet under the floor.
 
 **Wiring table**
@@ -170,8 +172,8 @@ Full details are in [mechanical/enclosure/README.md](mechanical/enclosure/README
 |---|---|---|
 | J1 red socket (M4 lug) | J3 (either entry) | 1.0 mm² silicone, 1 kV |
 | J2 black socket (M4 lug) | J4 (either entry) | 1.0 mm² silicone, 1 kV |
-| DC jack centre (+) / sleeve (−) | PM-128 +9 V / −9 V | thin silicone, 1 kV |
-| J5 pin 1 / pin 2 | PM-128 VIN / IN GND | thin silicone, 1 kV |
+| DC jack centre (+) / sleeve (−) | PM-128 V+ / V− | thin silicone, 1 kV |
+| J5 pin 1 / pin 2 | PM-128 IN+ / IN− | thin silicone, 1 kV |
 | J6 pin 1 / pin 2 (XH) | LED1 cathode / anode | thin silicone, 1 kV |
 
 **9 V supply:** any **floating** 9 V source on a 5.5×2.1 plug (centre +), drawing ~1 mA. A 9 V battery on a plug or a double-insulated adapter is fine. Never use a supply whose − is earthed or tied to the device under test (see the warning on the case).
@@ -201,15 +203,15 @@ Do them in this order. Use capacitors rated above the test voltage.
 
 ---
 
-## 8. Calibration (PM-128 trimmer R4)
+## 8. Calibration (PM-128 trimmer VR1)
 
-The divider is 10 000:1 within 1 %. The PM-128 trimmer R4 corrects the remaining error.
+The divider is 10 000:1 within 1 %. The PM-128 trimmer VR1 corrects the remaining error.
 
-- **Best method:** apply a steady DC voltage of 100–300 V from an HV bench supply (the tool draws V / ~22 kΩ, e.g. 14 mA at 300 V). Measure it with a DMM at the probes and turn R4 until the display matches. Then check at a second voltage.
+- **Best method:** apply a steady DC voltage of 100–300 V from an HV bench supply (the tool draws V / ~22 kΩ, e.g. 14 mA at 300 V). Measure it with a DMM at the probes and turn VR1 until the display matches. Then check at a second voltage.
 - **Without an HV supply:**
   1. Unplug J5.
-  2. Feed a stable ~50 mV (a resistor divider from the 9 V) into PM-128 VIN / IN GND.
-  3. Set R4 so the display shows the DMM reading in mV × 10. For example, 50.0 mV should read `500`.
+  2. Feed a stable ~50 mV (a resistor divider from a **separate** battery, not the meter's own 9 V) into PM-128 IN+ / IN−.
+  3. Set VR1 so the display shows the DMM reading in mV × 10. For example, 50.0 mV should read `500`.
   4. Reconnect J5.
 
   This doesn't correct the divider's own ±1 %.
@@ -238,5 +240,5 @@ The divider is 10 000:1 within 1 %. The PM-128 trimmer R4 corrects the remaining
 | Nothing discharges, LED and meter dead with a charged cap | F1 is blown (check for a shorted Q2 first), or a probe wire is loose in J3/J4. |
 | LED never lights | LED plugged in backwards on J6 (pin 1 = cathode), LED wire broken, or D_LED1/D_clamp2 fitted backwards. |
 | Meter shows `1` (overrange) as soon as a charged cap is connected | R_sig_bot1/2 open, so the meter input sits at D_clamp1's 0.7 V. Check the divider bottom and J5. |
-| Meter dead | 9 V not plugged in, polarity reversed at the jack, or supply below 7 V. |
-| Meter reads ~10× too low or high | Decimal-point or RA/RB jumpers changed on the PM-128 (see §6). |
+| Meter dead | 9 V not plugged in, polarity reversed at the jack, or supply below 8 V. |
+| Meter shows a decimal point (600 V as "60.0") | P1 still bridged on the PM-128 (see §6). |
